@@ -10,7 +10,7 @@
    06. Profile
    07. Works 공통 레이아웃
    08. 01 Main Project
-   09. 02 Rebranding
+   09. 02 redesign
    10. 03 Detail Page
    11. 04 Card News
    12. 05 Shorts
@@ -426,6 +426,13 @@ body:has(.cdlg[open]) { overflow: hidden; }   /* 팝업이 열린 동안 뒤 페
 .cdlg__tab:hover { transform: translateX(4px) rotate(-1deg); }
 .cdlg__tab[aria-selected="true"] { background: var(--navy); color: #fff; box-shadow: 4px 4px 0 var(--pink); }
 .cdlg__tab[aria-selected="true"] .pixel { color: var(--lime); }
+/* 유지보수 배지 : 탭 오른쪽 위에 스티커처럼 */
+.cdlg__tab { position: relative; }
+.cdlg__badge {
+  position: absolute; top: -9px; right: 10px; padding: 1px 8px;
+  border: 2px solid var(--navy); border-radius: 999px; background: var(--lime); color: var(--navy);
+  font-size: 11px; font-style: normal; font-weight: 700; line-height: 1.4;
+}
 
 .cdlg__proj {
   display: flex; flex-direction: column; gap: 20px; padding: 24px;
@@ -634,20 +641,61 @@ a.cdlg__shot:hover .cdlg__shot-badge { transform: translate(-2px, -2px); }
 .file small { font-family: var(--f-pixel); font-size: 11px; color: var(--muted); }
 
 
-/* 09. 02 Rebranding ====================================================== */
-.compare { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--lav); }
-.compare__after {
-  position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 8%;
-  font-family: var(--f-serif); font-style: italic; font-size: 44px;
+/* 09. 02 redesign ====================================================== */
+.compare {
+  --dim: max(0, var(--v, 18) - 18);   /* 처음 위치(18)에서 BEFORE 쪽으로 넘긴 만큼 */
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #111; user-select: none; cursor: ew-resize;
 }
-.compare__before {
-  position: absolute; inset: 0; width: 100%; overflow: hidden; white-space: nowrap;
-  display: flex; align-items: center; padding-left: 8%;
-  border-right: 4px solid var(--navy); background: #e8e4dc; color: #6b6b6b; font-size: 30px;
+.compare__after, .compare__before { position: absolute; inset: 0; }
+.compare img { width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+/* AFTER : BEFORE 쪽으로 넘길수록 어둡고 차분해짐 */
+.compare__after img { filter: brightness(calc(1 - var(--dim) * .0065)) saturate(calc(1 - var(--dim) * .006)); }
+/* BEFORE : 강한 사진이 튀지 않게 채도를 낮춰 둠. 왼쪽부터 --v% 만큼만 보임 */
+.compare__before { clip-path: inset(0 calc(100% - var(--v, 18) * 1%) 0 0); }
+.compare__before img { filter: saturate(.55) brightness(.92); }
+/* 경계선 + 손잡이 */
+.compare__line {
+  position: absolute; top: 0; bottom: 0; left: calc(var(--v, 18) * 1%); width: 2px; margin-left: -1px;
+  background: rgba(255, 255, 255, .9); box-shadow: 0 0 12px rgba(0, 0, 0, .35); pointer-events: none;
 }
+.compare__line::after {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: rgba(255, 255, 255, .95); box-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+}
+.compare__line::before {
+  content: '‹  ›'; /* 좌우 화살표 */ position: absolute; top: 50%; left: 50%; z-index: 1; transform: translate(-50%, -54%);
+  color: var(--navy); font-size: 15px; white-space: pre; letter-spacing: -1px;
+}
+/* 라벨 : 상자 없이 작은 글씨, 자기 영역이 좁아지면 사라짐 */
+.compare__tag {
+  position: absolute; bottom: 14px; color: #fff; font-size: 11px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0, 0, 0, .55);
+  transition: opacity .2s;
+}
+.compare__tag--before { left: 16px; opacity: clamp(0, (var(--v, 18) - 12) / 10, 1); }
+.compare__tag--after { right: 16px; opacity: clamp(0, (88 - var(--v, 18)) / 10, 1); }
 .compare__ctrl { display: flex; align-items: center; gap: 14px; padding: 16px 20px; }
 .compare__ctrl label { font-size: 12px; }
 .compare__ctrl input { flex: 1; height: 28px; accent-color: var(--purple); }
+
+/* 설명 · 개선 포인트 */
+.work__desc { font-size: 15px; }
+.work__desc b { margin-right: 6px; }
+.redesign__bg { font-size: 14px; line-height: 1.6; opacity: .85; }
+.redesign__heading {
+  margin: 6px 0 -2px; padding-bottom: 8px; border-bottom: 2px solid var(--navy);
+  font-size: 15px; font-weight: 700; color: var(--navy);
+}
+.redesign__points { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.55; }
+.redesign__points li { position: relative; padding-left: 18px; }
+.redesign__points li::before { content: '✦'; position: absolute; left: 0; color: var(--purple); }
+.redesign__points b { display: block; font-weight: 700; }   /* 문제 */
+.redesign__points span { display: block; opacity: .8; }
+.redesign__bg:lang(ko), .redesign__points span:lang(ko) { word-break: keep-all; }   /* 한국어만 어절 단위 줄바꿈 */      /* 해결 */
+.redesign__links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.redesign__links .btn-cta { margin-top: 0; }
+.redesign__orig { font-size: 12px; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; opacity: .75; }
+.redesign__orig:hover { opacity: 1; }
 
 /* 사이트 이동 버튼 */
 .btn-cta {

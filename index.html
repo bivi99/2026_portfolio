@@ -168,8 +168,8 @@
   </section>
 
   <div class="ribbon ribbon--lime pixel" aria-hidden="true">
-    <div class="ribbon__track ribbon__track--rev"><span>works ✦ main project ✦ rebranding ✦ detail page ✦ card news ✦
-        shorts ✦ poster ✦ extra ✦ drawing ✦</span><span>works ✦ main project ✦ rebranding ✦ detail page ✦ card news ✦ shorts ✦
+    <div class="ribbon__track ribbon__track--rev"><span>works ✦ main project ✦ redesign ✦ detail page ✦ card news ✦
+        shorts ✦ poster ✦ extra ✦ drawing ✦</span><span>works ✦ main project ✦ redesign ✦ detail page ✦ card news ✦ shorts ✦
         poster ✦ extra ✦ drawing ✦</span></div>
   </div>
 
@@ -198,25 +198,42 @@
       <div class="dissolve dissolve--bottom" aria-hidden="true"></div>
     </section>
 
-    <!-- 02 REBRANDING : 비교 슬라이더 -->
-    <section class="work work--split" id="rebrand">
+    <!-- 02 REDESIGN : 비교 슬라이더 -->
+    <section class="work work--split" id="redesign">
       <span class="big-num big-num--right" aria-hidden="true">02</span>
       <div class="window window--wide window--lav" data-r="inL" data-d="1">
-        <div class="window__bar window__bar--purple pixel"><span>rebrand_compare.png</span></div>
+        <div class="window__bar window__bar--purple pixel"><span>optatum_main_compare.png</span></div>
         <div class="compare" id="compare">
-          <div class="compare__after">AFTER</div>
-          <div class="compare__before pixel" id="compareBefore">BEFORE</div>
+          <div class="compare__after">
+            <img src="assets/images/redesign/optatum-after.jpg" alt="리디자인한 옵타움 메인화면 — 상단 가로 메뉴와 중앙 로고, 한 장의 홀리데이 키비주얼" loading="lazy">
+            <span class="compare__tag compare__tag--after">After</span>
+          </div>
+          <div class="compare__before" id="compareBefore">
+            <img src="assets/images/redesign/optatum-before.jpg" alt="기존 옵타움 메인화면 — 왼쪽 세로 메뉴가 2분할 이미지 위에 겹쳐진 구성" loading="lazy">
+            <span class="compare__tag compare__tag--before">Before</span>
+          </div>
+          <span class="compare__line" aria-hidden="true"></span>
         </div>
         <div class="compare__ctrl">
           <label class="pixel" for="compareRange">drag</label>
-          <input id="compareRange" type="range" min="0" max="100" value="50">
+          <input id="compareRange" type="range" min="0" max="100" value="18">
         </div>
       </div>
       <div class="work__text" data-r="inR">
-        <span class="label pixel">02 / REBRANDING · Viewer.app</span>
+        <span class="label pixel">02 / REDESIGN · Viewer.app</span>
         <h2 class="title">Before ↔ After <span class="sticker sticker--lime pixel">NEW LOOK!</span></h2>
-        <!-- 리브랜딩 사이트 주소 : href 를 실제 주소로 교체 -->
-        <a class="btn-cta pixel" href="https://[리브랜딩 사이트 주소]" target="_blank" rel="noopener">VISIT SITE ↗</a>
+        <p class="work__desc"><b>OPTATUM</b> <span data-ja="香水ブランドのメイン画面リデザイン">향수 브랜드 메인화면 리디자인</span></p>
+        <!-- 리디자인 포인트 : <b>문제</b> + <span>해결</span> -->
+        <h3 class="redesign__heading" data-ja="リデザインポイント">리디자인 포인트</h3>
+        <ul class="redesign__points">
+          <li data-ja="&lt;b&gt;コンセプトが伝わらない&lt;/b&gt;&lt;span&gt;セリフロゴを中央に、余白とボルドー × ディープグリーンでラグジュアリーヴィンテージを強調&lt;/span&gt;"><b>컨셉이 드러나지 않음</b><span>세리프 로고 중앙 배치, 여백과 버건디 × 딥그린 톤으로 럭셔리 빈티지 무드 강조</span></li>
+          <li data-ja="&lt;b&gt;写真を並べただけのシーズンメイン&lt;/b&gt;&lt;span&gt;2分割の写真 → 1枚のキービジュアルに変更&lt;/span&gt;"><b>사진만 나열된 시즌 메인</b><span>2분할 사진 → 한 장의 키비주얼로 정리</span></li>
+          <li data-ja="&lt;b&gt;探しにくいメニュー&lt;/b&gt;&lt;span&gt;縦長の18項目メニュー → 上部4カテゴリーに整理&lt;/span&gt;"><b>탐색이 어려움</b><span>세로 메뉴 18개 → 상단 4개 카테고리로 정리</span></li>
+        </ul>
+        <div class="redesign__links">
+          <a class="btn-cta pixel" href="https://bivi99.github.io/optatum_redesign/" target="_blank" rel="noopener">VISIT SITE ↗</a>
+          <a class="redesign__orig pixel" href="https://optatum.co.kr/" target="_blank" rel="noopener">original ↗</a>
+        </div>
       </div>
     </section>
 
@@ -362,7 +379,7 @@
 
   <!-- ===================== 5. CONTACT ===================== -->
   <footer class="contact dots" id="contact">
-    <h2 class="title title--xxl">Let’s talk ✦</h2>
+    <h2 class="title title--xxl">Contact here ✦</h2>
     <button class="magnet pixel" id="copyMail" type="button" data-email="hyeonbi999@gmail.com">hyeonbi999@gmail.com ⧉ copy</button>
   </footer>
 

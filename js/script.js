@@ -8,7 +8,7 @@
    04. Hero        : 키링 첫 등장(낙하) · 스프링 물리(호버) · 클릭 별 터짐
    05. Profile     : 목록 생성 · 창 접기 · 사진 뒤집기 · 스킬 게이지
    06. 01 Main     : 폴더 선택 → 프로젝트 정보 교체
-   07. 02 Rebrand  : 비교 슬라이더 (스크롤하면 자동으로 쓸려 열림)
+   07. 02 Redesign  : 비교 슬라이더 (스크롤하면 자동으로 쓸려 열림)
    08. 03 Detail   : 상세페이지 탭
    09. 04 Card     : 테마 버튼 + 카드 슬라이드
    10. 05 Shorts   : 무한 캐러셀 + 자동 재생
@@ -32,7 +32,7 @@ const DATA = {
   sections: [
     { id: 'profile', label: 'Profile', now: 'ABOUT ME' },
     { id: 'main', label: 'Main', now: 'MAIN', works: true },
-    { id: 'rebrand', label: 'Rebrand', now: 'REBRANDING', works: true },
+    { id: 'redesign', label: 'Redesign', now: 'REDESIGN', works: true },
     { id: 'detail', label: 'Detail', now: 'DETAIL', works: true },
     { id: 'card', label: 'Card', now: 'CARD NEWS', works: true },
     { id: 'shorts', label: 'Shorts', now: 'SHORTS', works: true },
@@ -47,8 +47,8 @@ const DATA = {
 
   // 화면 알림 문구
   ui: {
-    soon: '✦ 곧 공개될 예정이에요!', copied: '✓ 이메일이 복사됐어요!',
-    ja: { soon: '✦ 近日公開予定です！', copied: '✓ メールアドレスをコピーしました！' },
+    soon: '✦ 곧 공개될 예정이에요!', copied: '✓ 이메일이 복사됐어요!', maint: '유지보수',
+    ja: { soon: '✦ 近日公開予定です！', copied: '✓ メールアドレスをコピーしました！', maint: '保守' },
   },
 
   career: [
@@ -66,7 +66,7 @@ const DATA = {
       ja: { title: 'ABC Digital Expert 7期', desc: 'バックエンド職 & ビジネス日本語研修 修了' }
     },
     {
-      period: '2018.12 - 2019.01', title: '北九州 단기 어학 연수', desc: 'YMCA교육 수료 & 키타큐슈 지역 라디오 출연', dot: '#D8F22A',
+      period: '2018.12 - 2019.01', title: '기타큐슈 단기 어학 연수', desc: 'YMCA교육 수료 & 기타큐슈 지역 라디오 출연', dot: '#D8F22A',
       ja: { title: '北九州 短期語学研修', desc: 'YMCA研修 修了 & 北九州の地域ラジオに出演' }
     },
     {
@@ -79,6 +79,7 @@ const DATA = {
   // 프로젝트는 3~4개 추천. 항목을 지우면 해당 줄은 팝업에서 자동으로 빠짐
   // shot : 프로젝트 사진 1장 경로 (예: 'assets/images/resi-charge.png') · 칸 안에 잘리지 않고 전부 보임
   //        '' 이면 자리표시 칸, shot 줄을 지우면 사진 영역 자체가 사라짐
+  // maint     : (선택) true 이면 왼쪽 탭에 '유지보수' 배지가 붙음 (회사 요약 문장과 연결)
   // shotRatio : (선택) 칸 비율 '가로 / 세로'. 없으면 '16 / 9' (폭은 280px 그대로)
   // shotFill  : (선택) true 이면 사진 칸 높이를 왼쪽 글(MY ROLE ~ BUILT 등 마지막 항목)에 맞춤 → 세로로 긴 사진용
   // shotLink  : (선택) 사진을 눌렀을 때 열 주소 (예: 회사 홈페이지 도입 사례 페이지). 비우면 사진 원본이 열림
@@ -90,10 +91,10 @@ const DATA = {
       company: '(株)Will Smart',
       period: '2024.04 — 2026.05 · JAPAN',
       role: '백엔드 엔지니어 · 데이터 사이언티스트',
-      summary: '인프라 중심의 IT 기업에서 웹/앱 서비스 개발·유지보수와 데이터 분석을 담당했습니다.',
+      summary: '인프라 중심의 IT 기업에서 웹/앱 서비스 개발·유지보수와 데이터 분석을 담당했습니다.<br>그 외 5개 이상의 프로젝트 단위 테스트·통합 테스트에 참여했습니다.<br>‘유지보수’ 표시가 있는 프로젝트는 고객사와 직접 소통하며 요구사항 확인부터 대응까지 맡았습니다.',
       ja: {
         role: 'バックエンドエンジニア · データサイエンティスト',
-        summary: 'インフラ中心のIT企業で、Web/アプリサービスの開発・保守とデータ分析を担当しました。',
+        summary: 'インフラ中心のIT企業で、Web/アプリサービスの開発・保守とデータ分析を担当しました。<br>そのほか、複数プロジェクトの単体テスト・結合テストに参加しました。<br>「保守」マークの案件は、顧客との直接のやり取りから対応まで担当しました。',
       },
       stack: ['Java', 'Spring Boot', 'Python', 'SQL', 'AWS', 'Firebase', 'GCS', 'Tableau'],
       projects: [
@@ -123,8 +124,31 @@ const DATA = {
           },
         },
         {
+          name: '사내 시스템<br>월간 프로젝트 정산 페이지',
+          period: '2024.06 — 2024.07',
+          intro: '매달 수작업으로 작성하던 프로젝트 정산을, 본부장급 관리자가 바로 확인할 수 있도록 만든 사내 정산 페이지',
+          // 사내 툴이라 사진·링크 없음 → shot 줄을 넣지 않으면 사진 영역이 빠짐
+          role: '신규 페이지 기능 구현',
+          built: [
+            '프로젝트별 월 매출 · 개인별 투입 공수 조회 기능 개발',
+            '공수 기반 비용 계산 및 프로젝트 잔여 금액 산출 로직 구현',
+            '정산 결과 Excel 다운로드 기능 구현',
+          ],
+          stack: ['Java', 'Spring Boot', 'SQL'],
+          ja: {
+            name: '社内システム<br>月次プロジェクト精算',
+            intro: '毎月手作業で作成していたプロジェクト精算を、本部長クラスの管理職がすぐ確認できるようにした社内精算ページ',
+            role: '新規ページの機能実装',
+            built: [
+              'プロジェクト別月次売上・個人別工数の照会機能を開発',
+              '工数に基づくコスト計算とプロジェクト残額の算出ロジックを実装',
+              '精算結果のExcelダウンロード機能を実装',
+            ],
+          },
+        },
+        {
           name: '하네다 공항 전광판 키팅 작업',
-          period: '2025.10 — 2025.12',
+          period: '2024.10 — 2024.12',
           intro: '하네다 공항 내 디지털 사이니지 업데이트를 위한 사전 키팅 및 검증 작업',
           shot: 'assets/images/profile/career/signage.png',
           shotLink: 'https://willsmart.co.jp/case-detail.html?id=hp-signage-20200930',
@@ -146,6 +170,7 @@ const DATA = {
         },
         {
           name: '구마모토 버스<br>운행시간표 통합 분석 서비스',
+          maint: true,          // 유지보수 프로젝트 → 탭에 '유지보수' 배지
           period: '2025.04 — 2026.05',
           intro: '구마모토현 내 버스 사업자 5사의 데이터 통합, 관리, 분석을 실시',
           shot: 'assets/images/profile/career/km.png',
@@ -169,7 +194,31 @@ const DATA = {
           },
         },
         {
+          name: 'JR도카이버스<br> 운송 데이터 시각화',
+          maint: true,          // 유지보수 프로젝트 → 탭에 '유지보수' 배지
+          period: '2025.04 — 2026.05',
+          intro: '고속버스의 운행·예매 데이터를 Google Cloud로 통합하고 Tableau로 시각화하는 수송실적 분석 도구',
+          shot: 'assets/images/profile/career/jrtokai-tableau.jpg',
+          shotLink: 'https://willsmart.co.jp/case-detail.html?id=hp-data-20221013',
+          role: '추가 개발, 유지보수・운영',
+          built: [
+            'Tableau 화면 오류·데이터 오류 등 긴급 장애의 원인 파악 및 복구 대응',
+            '운영 중인 시각화 도구의 추가 개발 참여',
+          ],
+          stack: ['Tableau', 'Google Cloud', 'Python'],
+          ja: {
+            name: 'JR東海バス<br>輸送データ可視化',
+            intro: '高速バスの運行・予約データをGoogle Cloudで統合し、Tableauで可視化する輸送実績分析ツール',
+            role: '追加開発・保守・運用',
+            built: [
+              'Tableau画面の不具合やデータ不具合など、緊急障害の原因調査・復旧対応',
+              '可視化ツールの追加開発に参加',
+            ],
+          },
+        },
+        {
           name: '마츠에·하치노헤<br>IC카드 데이터 분석',
+          maint: true,          // 유지보수 프로젝트 → 탭에 '유지보수' 배지
           period: '2025.06 — 2026.05',
           intro: '마츠에시, 하치노헤시의 IC카드 데이터 통합, 관리, 분석을 실시',
           shot: 'assets/images/profile/career/tableau.jpg',
@@ -196,50 +245,28 @@ const DATA = {
           },
         },
         {
-          name: 'JR도카이버스<br> 운송 데이터 시각화',
-          period: '2025.04 — 2026.05',
-          intro: '구마모토현 내 버스 사업자 5사의 데이터 통합, 관리, 분석을 실시',
-          shot: 'assets/images/profile/career/km.png',
-          shotLink: 'https://willsmart.co.jp/case-detail.html?id=hp-data-20210618',
+          name: '사가·누마즈<br> GTFS 데이터 활용 서비스',
+          maint: true,          // 유지보수 프로젝트 → 탭에 '유지보수' 배지
+          period: '2025.08 — 2026.05',
+          intro: '사가역 버스센터·누마즈역 남쪽 출구의 GTFS 기반 버스 운행정보 디지털 사이니지',
+          shot: 'assets/images/profile/career/gtfs-signage.jpg',
+          shotLink: [
+            { label: 'SAGA', url: 'https://willsmart.co.jp/case-detail.html?id=hp-signage-20221110' },
+            { label: 'NUMAZU', url: 'https://willsmart.co.jp/case-detail.html?id=hp-signage-20220407' },
+          ],
           role: '유지보수・운영',
           built: [
-            '월간 정기 유지보수 및 운영 중 발생한 오류 대응',
-            'Tableau 기반 데이터 시각화 화면 추가 구축',
-            'GCS 연동을 통한 CSV 파일의 Excel 자동 변환 기능 구축'
+            '운행 데이터 오류를 중심으로, 사이니지 표시 오류 등 긴급 장애의 원인 파악 및 복구 대응',
+            '비정기 업무였지만 약 2개월에 한 번은 꾸준히 유지보수 작업 진행',
           ],
-          stack: ['Tableau', 'GCS', 'Python', 'pandas'],
+          stack: ['GTFS-JP', 'GTFS-RT', 'Will-Sign', 'Digital Signage'],
           ja: {
-            name: '熊本バス<br>運行時刻表 統合分析サービス',
-            intro: '熊本県内のバス事業者5社のデータ統合・管理・分析を実施',
+            name: '佐賀・沼津<br>GTFSデータ活用サービス',
+            intro: '佐賀駅バスセンター・沼津駅南口に設置された、GTFSデータを活用したバス運行情報デジタルサイネージ',
             role: '保守・運用',
             built: [
-              '月次定期保守および運用中に発生したエラーへの対応',
-              'Tableauによるデータ可視化画面の追加構築',
-              'GCS連携によるCSVファイルのExcel自動変換機能の構築',
-            ],
-          },
-        },
-        {
-          name: '구마모토 버스<br>운행시간표 통합 분석 서비스',
-          period: '2025.04 — 2026.05',
-          intro: '구마모토현 내 버스 사업자 5사의 데이터 통합, 관리, 분석을 실시',
-          shot: 'assets/images/profile/career/km.png',
-          shotLink: 'https://willsmart.co.jp/case-detail.html?id=hp-data-20210618',
-          role: '유지보수・운영',
-          built: [
-            '월간 정기 유지보수 및 운영 중 발생한 오류 대응',
-            'Tableau 기반 데이터 시각화 화면 추가 구축',
-            'GCS 연동을 통한 CSV 파일의 Excel 자동 변환 기능 구축'
-          ],
-          stack: ['Tableau', 'GCS', 'Python', 'pandas'],
-          ja: {
-            name: '熊本バス<br>運行時刻表 統合分析サービス',
-            intro: '熊本県内のバス事業者5社のデータ統合・管理・分析を実施',
-            role: '保守・運用',
-            built: [
-              '月次定期保守および運用中に発生したエラーへの対応',
-              'Tableauによるデータ可視化画面の追加構築',
-              'GCS連携によるCSVファイルのExcel自動変換機能の構築',
+              '運行データの不具合を中心に、サイネージの表示不具合など緊急障害の原因調査・復旧対応',
+              '不定期の業務ながら、約2か月に1回は継続して保守作業を実施',
             ],
           },
         },
@@ -783,6 +810,7 @@ setLang((() => { try { return localStorage.getItem('lang'); } catch { return nul
           ${d.projects.map((p, i) => `
             <button class="cdlg__tab" type="button" role="tab" data-i="${i}" aria-selected="${i === tabIdx}">
               <span class="pixel">${String(i + 1).padStart(2, '0')}</span>${p.name}
+              ${p.maint ? `<em class="cdlg__badge">${DATA.ui.maint}</em>` : ''}
             </button>`).join('')}
         </div>
         <article class="cdlg__proj" id="cdlgProj" role="tabpanel">${renderProject(d.projects[tabIdx] || d.projects[0])}</article>
@@ -937,15 +965,23 @@ setLang((() => { try { return localStorage.getItem('lang'); } catch { return nul
 })();
 
 
-/* 07. 02 Rebranding ====================================================== */
-(function rebrand() {
+/* 07. 02 redesign ====================================================== */
+(function redesign() {
   const box = $('compare');
-  const before = $('compareBefore');
   const range = $('compareRange');
 
-  // DRAG 슬라이더로만 BEFORE 영역 폭 조절 (처음엔 반반)
-  const set = (v) => { before.style.width = v + '%'; };
+  // --v(0~100) 로 BEFORE 가 보이는 폭 · 가운데 선 위치 조절 (처음엔 반반)
+  const set = (v) => { box.style.setProperty('--v', v); range.value = v; };
   range.addEventListener('input', () => set(range.value));
+
+  // 이미지 위를 직접 드래그해도 움직임
+  const fromPointer = (e) => {
+    const r = box.getBoundingClientRect();
+    set(Math.round(Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100))));
+  };
+  box.addEventListener('pointerdown', (e) => { box.setPointerCapture(e.pointerId); fromPointer(e); });
+  box.addEventListener('pointermove', (e) => { if (box.hasPointerCapture(e.pointerId)) fromPointer(e); });
+  box.style.touchAction = 'pan-y';
   set(range.value);
 })();
 
