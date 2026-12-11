@@ -351,10 +351,10 @@ const DATA = {
   // 06 포스터 : info = 제목 아래 작은 글씨 (예: '개인 작업 · 2026.10'). 비우거나 지우면 그 줄은 숨겨짐
   //             일본어는 ja: { info: '個人制作 · 2026.10' } 처럼 추가
   posters: [
-    { title: 'poster1', bg: '#FFC6E3', img: 'assets/images/poster/poster1.png', info: '개인 작업 · 2026.07' },
+    { title: 'poster1', bg: '#FFC6E3', img: 'assets/images/poster/poster1.png', info: '개인 작업 · 2026.08' },
     { title: 'poster2', bg: '#D8F22A', img: 'assets/images/poster/poster2.png', info: '개인 작업 · 2026.07' },
     { title: 'poster3', bg: '#BFE0FF', img: 'assets/images/poster/poster3.png', info: '개인 작업 · 2026.07' },
-    { title: '[포스터 04 제목]', bg: '#FFE0A8' },
+    { title: 'poster4', bg: '#FFE0A8', img: 'assets/images/poster/poster4.png', info: '개인 작업 · 2026.07' },
     { title: '[포스터 05 제목]', bg: '#E3DAFB' },
   ],
 
