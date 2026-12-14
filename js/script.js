@@ -320,10 +320,60 @@ const DATA = {
     },
   ],
 
+  // 02 리디자인 : 하나 = 탭 하나 (새 리디자인은 아래 { ... } 묶음을 복사해서 추가)
+  //   tab    = 창 위 탭에 보이는 파일명
+  //   before / after = 비교 이미지 (두 장 같은 비율로) · beforeAlt / afterAlt = 이미지 설명
+  //   points = 리디자인 포인트 [문제, 해결] 묶음 2~3개
+  //   site = VISIT SITE 버튼 주소 · original = 원래 사이트 주소 (비우면 링크 숨김)
+  //   일본어는 ja: { desc: '...', points: [[...], ...] } 로 추가
+  redesigns: [
+    {
+      tab: 'optatum', name: 'OPTATUM', desc: '향수 브랜드 메인화면 리디자인',
+      before: 'assets/images/redesign/optatum-before.jpg', beforeAlt: '기존 옵타움 메인화면 — 왼쪽 세로 메뉴가 2분할 이미지 위에 겹쳐진 구성',
+      after: 'assets/images/redesign/optatum-after.jpg', afterAlt: '리디자인한 옵타움 메인화면 — 상단 가로 메뉴와 중앙 로고, 한 장의 홀리데이 키비주얼',
+      points: [
+        ['컨셉이 드러나지 않음', '세리프 로고 중앙 배치, 여백과 버건디 × 딥그린 톤으로 럭셔리 빈티지 무드 강조'],
+        ['사진만 나열된 시즌 메인', '2분할 사진 → 한 장의 키비주얼로 정리'],
+        ['탐색이 어려움', '세로 메뉴 18개 → 상단 4개 카테고리로 정리'],
+      ],
+      site: 'https://bivi99.github.io/optatum_redesign/', original: 'https://optatum.co.kr/',
+      ja: {
+        desc: '香水ブランドのメイン画面リデザイン',
+        points: [
+          ['コンセプトが伝わらない', 'セリフロゴを中央に、余白とボルドー × ディープグリーンでラグジュアリーヴィンテージを強調'],
+          ['写真を並べただけのシーズンメイン', '2分割の写真 → 1枚のキービジュアルに変更'],
+          ['探しにくいメニュー', '縦長の18項目メニュー → 上部4カテゴリーに整理'],
+        ],
+      },
+    },
+
+    // ▼ 테스트용 샘플 2개 (탭 전환 확인용 · 실제 자료가 생기면 이 두 묶음을 지우거나 내용 교체)
+    {
+      tab: 'sample_b_compare.png', name: 'SAMPLE B', desc: '[테스트] 탭 전환 확인용 샘플 — 이미지 없이 자리표시가 보이는지 확인',
+      points: [
+        ['[테스트] 문제 1', '해결 1 — 포인트 글이 탭마다 바뀌는지 확인'],
+        ['[테스트] 문제 2', '해결 2 — 포인트 개수가 달라도 잘 그려지는지 확인 (2개)'],
+      ],
+      site: 'https://bivi99.github.io/LAffine_site/', original: 'https://bivi99.github.io/doil-landing-page/',
+      ja: { desc: '[テスト] タブ切り替え確認用サンプル' },   // points 는 ja 없음 → JP 에서도 한국어로 보이는지 확인
+    },
+    {
+      tab: 'sample_c_compare.png', name: 'SAMPLE C', desc: '[테스트] original 링크가 숨겨지는지 확인',
+      points: [
+        ['[테스트] 문제 1', '해결 1'],
+        ['[테스트] 문제 2', '해결 2'],
+        ['[테스트] 문제 3', '해결 3'],
+        ['[테스트] 문제 4', '해결 4 — 포인트가 4개일 때 레이아웃 확인'],
+      ],
+      site: 'https://bivi99.github.io/optatum_redesign/', original: '',
+    },
+    // ▲ 테스트용 샘플 끝
+  ],
+
   // 03 상세페이지 : blocks = 페이지 구간 이름 (첫 구간은 420px, 나머지 300px)
   //                url = 주소창에 보이는 실제 주소 (클릭하면 새 탭으로 열림)
   pages: [
-    { label: 'detail_01.html', url: 'https://[실제 주소 01]', blocks: ['HERO', 'POINT 01', 'POINT 02', 'INGREDIENT', 'HOW TO', 'REVIEW', 'INFO'] },
+    { label: 'detail_01.html', url: 'https://bivi99.github.io/detail_page_01/', img: 'assets/images/detail_page/01_detail_page_full_shot.jpg', blocks: ['HERO', 'POINT 01', 'POINT 02', 'INGREDIENT', 'HOW TO', 'REVIEW', 'INFO'] },
     { label: 'detail_02.html', url: 'https://[실제 주소 02]', blocks: ['HERO', 'STORY', 'POINT', 'COMPARE', 'SPEC', 'INFO'] },
   ],
   pageColors: ['#FFC6E3', '#fff', '#FBF4F1', '#BFE0FF', '#fff', '#FFE0A8', '#FBF4F1'],
@@ -982,7 +1032,43 @@ setLang((() => { try { return localStorage.getItem('lang'); } catch { return nul
   box.addEventListener('pointerdown', (e) => { box.setPointerCapture(e.pointerId); fromPointer(e); });
   box.addEventListener('pointermove', (e) => { if (box.hasPointerCapture(e.pointerId)) fromPointer(e); });
   box.style.touchAction = 'pan-y';
-  set(range.value);
+
+  // 탭 : DATA.redesigns 하나당 하나 · 누르면 이미지 · 설명 · 링크가 함께 바뀜
+  const tabs = $('redesignTabs');
+  const START = range.value;   // 슬라이더 처음 위치 (HTML 의 value)
+  let cur = 0;
+
+  const render = () => {
+    const r = DATA.redesigns[cur];
+    tabs.innerHTML = DATA.redesigns.map((x) => `<button class="tab" type="button" role="tab" aria-selected="false">${x.tab}</button>`).join('');
+    [...tabs.children].forEach((t, i) => t.addEventListener('click', () => select(i)));
+    markActive(tabs.children, cur);
+
+    // 이미지가 없으면 img 를 숨기고 자리표시 칸(CSS .is-empty)을 보여 줌
+    [['redesignBefore', r.before, r.beforeAlt], ['redesignAfter', r.after, r.afterAlt]].forEach(([id, src, alt]) => {
+      const img = $(id);
+      if (src) img.src = src; else img.removeAttribute('src');
+      img.alt = alt || '';
+      img.hidden = !src;
+      img.parentElement.classList.toggle('is-empty', !src);
+    });
+    $('redesignDesc').innerHTML = `<b>${r.name}</b> <span>${r.desc}</span>`;
+    $('redesignPoints').innerHTML = r.points.map(([problem, fix]) => `<li><b>${problem}</b><span>${fix}</span></li>`).join('');
+    $('redesignSite').href = r.site || '#';
+    $('redesignOrig').href = r.original || '#';
+    $('redesignOrig').hidden = !r.original;
+  };
+
+  const select = (i) => {
+    if (i === cur) return;
+    cur = i;
+    render();
+    set(START);   // 새 리디자인은 슬라이더를 처음 위치에서 시작
+  };
+
+  render();
+  set(START);
+  onLang(render);   // 언어가 바뀌면 보던 탭 · 슬라이더 위치 그대로 다시 그림
 })();
 
 
@@ -1000,7 +1086,7 @@ setLang((() => { try { return localStorage.getItem('lang'); } catch { return nul
     $('pageUrl').textContent = p.url.replace(/^https?:\/\//, '');
     // 통 이미지가 있으면 그대로, 없으면 구간별 자리표시 블록
     view.innerHTML = p.img
-      ? `<img src="${p.img}" alt="${p.label}">`
+      ? `<img src="${p.img}" alt="${p.label}" loading="lazy" decoding="async">`
       : p.blocks.map((b, j) => `<div style="--bg:${DATA.pageColors[j % DATA.pageColors.length]};--h:${j ? 300 : 420}px">[${b}]</div>`).join('');
     view.scrollTop = 0;
   };

@@ -188,6 +188,8 @@ a, button, input, label, .slider, .reel {
 /* 탭 (상세페이지 브라우저) */
 .tabs { display: flex; gap: 4px; padding: 10px 12px 0; }
 .tabs--light { background: #dfe9f7; }
+.tabs--lav { background: #e8dffb; overflow-x: auto; scrollbar-width: none; }   /* 리디자인 : 탭이 많아지면 가로 스크롤 */
+.tabs--lav .tab { flex: none; }
 .tab {
   padding: 10px 16px; border: 0; border-radius: 10px 10px 0 0;
   background: transparent; font-family: var(--f-pixel); font-size: 12px;
@@ -642,6 +644,9 @@ a.cdlg__shot:hover .cdlg__shot-badge { transform: translate(-2px, -2px); }
 
 
 /* 09. 02 redesign ====================================================== */
+/* 탭마다 포인트 개수가 달라 글 칸 높이가 바뀌어도 창 · 제목이 움직이지 않게 위쪽 기준으로 정렬
+   (가운데 정렬이면 높이가 바뀔 때마다 둘 다 위아래로 다시 맞춰짐) */
+#redesign { align-items: flex-start; }
 .compare {
   --dim: max(0, var(--v, 18) - 18);   /* 처음 위치(18)에서 BEFORE 쪽으로 넘긴 만큼 */
   position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #111; user-select: none; cursor: ew-resize;
@@ -653,6 +658,15 @@ a.cdlg__shot:hover .cdlg__shot-badge { transform: translate(-2px, -2px); }
 /* BEFORE : 강한 사진이 튀지 않게 채도를 낮춰 둠. 왼쪽부터 --v% 만큼만 보임 */
 .compare__before { clip-path: inset(0 calc(100% - var(--v, 18) * 1%) 0 0); }
 .compare__before img { filter: saturate(.55) brightness(.92); }
+/* 이미지가 아직 없을 때 : 색 칸 + 글자로 자리표시 (슬라이더 동작은 그대로 확인 가능) */
+.compare__after.is-empty, .compare__before.is-empty {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-pixel); font-size: 13px; color: var(--navy);
+}
+.compare__after.is-empty { background: #e8dffb; }
+.compare__before.is-empty { background: #ece9e4; }
+.compare__after.is-empty::before { content: '[AFTER IMAGE]'; }
+.compare__before.is-empty::before { content: '[BEFORE IMAGE]'; }
 /* 경계선 + 손잡이 */
 .compare__line {
   position: absolute; top: 0; bottom: 0; left: calc(var(--v, 18) * 1%); width: 2px; margin-left: -1px;
@@ -734,7 +748,7 @@ a.cdlg__shot:hover .cdlg__shot-badge { transform: translate(-2px, -2px); }
   border-bottom: 1px dashed rgba(23, 50, 95, .25);
   font-family: var(--f-pixel); font-size: 13px;
 }
-.browser__view img { width: 100%; height: auto; }
+.browser__view img { display: block; width: 100%; height: auto; }
 
 
 /* 11. 04 Card News ======================================================= */
