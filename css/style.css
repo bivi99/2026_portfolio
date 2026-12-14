@@ -40,7 +40,7 @@
   --muted: #4a5a78;    /* 보조 글자 */
 
   /* 글꼴 */
-  --f-body: 'Noto Sans KR', sans-serif;
+  --f-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --f-serif: 'Fraunces', serif;
   --f-pixel: 'Silkscreen', monospace;
 
@@ -346,13 +346,25 @@ a, button, input, label, .slider, .reel {
 .me__name { display: flex; flex-direction: column; gap: 4px; }
 .me__name b { font-size: 22px; }
 .me__name span { font-size: 15px; color: var(--muted); }
-.me__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+/* 링크 2줄 : 윗줄 이력서 · 경력기술서 / 아랫줄 Email · Behance · Instagram (둘 다 창 맨 아래에 붙음) */
+.me__docs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.me__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -8px; }   /* 두 줄 사이 8px (.me 의 gap 16px − 8px = 버튼 사이 간격과 같게) */
+/* 이력서 · 경력기술서 : 한글이라 픽셀 글꼴 대신 본문 글꼴 + 라임 바탕 + 작은 문서 아이콘으로 눈에 띄게 */
+.pill--doc {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--lime); font-size: 13px; font-weight: 700; line-height: 1;
+}
+.pill--doc::before {
+  content: ''; width: 10px; height: 12px;
+  border: 2px solid var(--navy); border-radius: 1px 4px 1px 1px; background: #fff;
+}
+.pill--doc::after { content: '↗'; font-size: 11px; }
 
 /* 사진 카드 (클릭하면 FUN FACTS로 뒤집힘) */
 .photo {
   position: relative; height: 320px; padding: 0; overflow: hidden;
   border: var(--line); border-radius: 16px; background: var(--ice);
-  transition: transform .25s, background .3s;
+  transition: transform .25s;   /* 배경색은 전환 없이 바로 바뀜 (하늘색→노란색 섞이는 색이 눈에 거슬려서) */
 }
 .photo:hover { transform: translateY(-4px) rotate(-1.5deg); }
 .photo__front { display: flex; height: 100%; align-items: center; justify-content: center; font-size: 13px; }
@@ -1000,7 +1012,7 @@ body:has(.pdlg[open]) { overflow: hidden; }
 .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
 /* 언어 전환 버튼 (화면 오른쪽 아래 고정) : 누른 언어가 라임색으로 켜짐 */
-html[lang="ja"] { --f-body: 'Noto Sans JP', 'Noto Sans KR', sans-serif; }   /* 일본어일 때 일본어 글꼴 */
+html[lang="ja"] { --f-body: 'Pretendard JP Variable', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, 'Hiragino Sans', Meiryo, sans-serif; }   /* 일본어일 때 일본어 글꼴 (한글은 Pretendard 로) */
 .lang-switch {
   position: fixed; right: 24px; bottom: 24px; z-index: 40;
   display: flex; gap: 4px; padding: 4px;

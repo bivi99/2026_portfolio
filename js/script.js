@@ -51,6 +51,14 @@ const DATA = {
     ja: { soon: '✦ 近日公開予定です！', copied: '✓ メールアドレスをコピーしました！', maint: '保守' },
   },
 
+  // 이력서 · 경력기술서 PDF : me.jpg 아래 링크 줄 버튼 (새 탭으로 열림)
+  //   name = 버튼 글자 · file = PDF 경로 (비우면 누를 때 '곧 공개' 알림)
+  //   JP 선택 시 ja 의 이름 · 파일로 바뀜 (일본어 履歴書 · 職務経歴書를 따로 연결)
+  docs: [
+    { name: '이력서', file: 'assets/docs/resume_ko.pdf', ja: { name: '履歴書', file: 'assets/docs/resume_ja.pdf' } },
+    { name: '경력기술서', file: 'assets/docs/career_ko.pdf', ja: { name: '職務経歴書', file: 'assets/docs/career_ja.pdf' } },
+  ],
+
   career: [
     {
       period: '2026.07 — 2026.12 ⭐NOW⭐', title: '나래디자인학원', desc: 'AI활용, 디자인, 코딩, 영상', dot: '#FF5FB0',
@@ -373,7 +381,7 @@ const DATA = {
   // 03 상세페이지 : blocks = 페이지 구간 이름 (첫 구간은 420px, 나머지 300px)
   //                url = 주소창에 보이는 실제 주소 (클릭하면 새 탭으로 열림)
   pages: [
-    { label: 'detail_01.html', url: 'https://bivi99.github.io/detail_page_01/', img: 'assets/images/detail_page/01_detail_page_full_shot.jpg', blocks: ['HERO', 'POINT 01', 'POINT 02', 'INGREDIENT', 'HOW TO', 'REVIEW', 'INFO'] },
+    { label: 'detail_01.html', url: 'https://bivi99.github.io/detail_page_01/', img: 'assets/images/detail_page/01_detail_page_full_shot.png', blocks: ['HERO', 'POINT 01', 'POINT 02', 'INGREDIENT', 'HOW TO', 'REVIEW', 'INFO'] },
     { label: 'detail_02.html', url: 'https://[실제 주소 02]', blocks: ['HERO', 'STORY', 'POINT', 'COMPARE', 'SPEC', 'INFO'] },
   ],
   pageColors: ['#FFC6E3', '#fff', '#FBF4F1', '#BFE0FF', '#fff', '#FFE0A8', '#FBF4F1'],
@@ -382,10 +390,14 @@ const DATA = {
   //   name    = 폰 오른쪽 위 + 'Swipe the feed' 아래 테마 버튼에 보이는 이름
   //   caption = 폰 아래 아이디 옆에 보이는 캡션 (비우면 name 을 그대로 표시)
   themes: [
-    { name: '카드뉴스 1', caption: '12월 대만으로 가야하는 이유 (타이베이편)', color: '#FFE0A8', count: 6, cards: ['assets/images/card_news/taiwan1.png', 'assets/images/card_news/taiwan2.png', 'assets/images/card_news/taiwan3.png', 'assets/images/card_news/taiwan4.png', 'assets/images/card_news/taiwan5.png', 'assets/images/card_news/taiwan6.png'] },
-    { name: '카드뉴스 2', caption: '산타한테 보낼 위시리스트 - 2026 하반기 닌텐도 스위치 신작 결산', color: '#FFC6E3', count: 5, cards: ['assets/images/card_news/nintendo1.png', 'assets/images/card_news/nintendo2.png', 'assets/images/card_news/nintendo3.png', 'assets/images/card_news/nintendo4.png', 'assets/images/card_news/nintendo5.png'] },
-    { name: '카드뉴스 3', caption: '12월 단감은 대단하다(p) - 아삭이파는 모르는 말랑단감의 세계 ', color: '#BFE0FF', count: 4, cards: ['assets/images/card_news/persimmon1.png', 'assets/images/card_news/persimmon2.png', 'assets/images/card_news/persimmon3.png', 'assets/images/card_news/persimmon4.png'] },
-    { name: '인스타툰', caption: '국비 지원으로 일본IT회사 취업하기(1)', color: '#bfffd2', count: 7, cards: ['assets/images/card_news/toon1.jpg', 'assets/images/card_news/toon2.jpg', 'assets/images/card_news/toon3.jpg', 'assets/images/card_news/toon4.jpg', 'assets/images/card_news/toon5.jpg', 'assets/images/card_news/toon6.jpg', 'assets/images/card_news/toon7.jpg'] },
+    { name: '카드뉴스 1', caption: '12월 대만으로 가야하는 이유 (타이베이편)', color: '#FFE0A8', count: 6, cards: ['assets/images/card_news/taiwan1.png', 'assets/images/card_news/taiwan2.png', 'assets/images/card_news/taiwan3.png', 'assets/images/card_news/taiwan4.png', 'assets/images/card_news/taiwan5.png', 'assets/images/card_news/taiwan6.png'],
+      ja: { name: 'カードニュース 1', caption: '12月に台湾へ行くべき理由（台北編）' } },
+    { name: '카드뉴스 2', caption: '산타한테 보낼 위시리스트 - 2026 하반기 닌텐도 스위치 신작 결산', color: '#FFC6E3', count: 5, cards: ['assets/images/card_news/nintendo1.png', 'assets/images/card_news/nintendo2.png', 'assets/images/card_news/nintendo3.png', 'assets/images/card_news/nintendo4.png', 'assets/images/card_news/nintendo5.png'],
+      ja: { name: 'カードニュース 2', caption: 'サンタに送るウィッシュリスト - 2026年下半期 Nintendo Switch 新作まとめ' } },
+    { name: '카드뉴스 3', caption: '12월 단감은 대단하다(p) - 아삭이파는 모르는 말랑단감의 세계 ', color: '#BFE0FF', count: 4, cards: ['assets/images/card_news/persimmon1.png', 'assets/images/card_news/persimmon2.png', 'assets/images/card_news/persimmon3.png', 'assets/images/card_news/persimmon4.png'],
+      ja: { name: 'カードニュース 3', caption: '12月の甘柿はすごい - カリカリ派は知らない、やわらか甘柿の世界' } },
+    { name: '인스타툰', caption: '국비 지원으로 일본IT회사 취업하기(1)', color: '#bfffd2', count: 7, cards: ['assets/images/card_news/toon1.jpg', 'assets/images/card_news/toon2.jpg', 'assets/images/card_news/toon3.jpg', 'assets/images/card_news/toon4.jpg', 'assets/images/card_news/toon5.jpg', 'assets/images/card_news/toon6.jpg', 'assets/images/card_news/toon7.jpg'],
+      ja: { name: 'インスタ漫画', caption: '国費支援で日本のIT企業に就職する話（1）' } },
   ],
 
   // 05 쇼츠 : video: 'assets/videos/파일명.mp4' 추가 시 마우스를 올리면 재생
@@ -799,6 +811,21 @@ setLang((() => { try { return localStorage.getItem('lang'); } catch { return nul
   renderCareer();
   onLang(renderCareer);
 
+  // 이력서 · 경력기술서 PDF 버튼 (언어에 맞는 파일로 연결 · 파일이 없으면 '곧 공개' 알림)
+  const docs = $('profileDocs');
+  const renderDocs = () => {
+    docs.innerHTML = DATA.docs.map((d) => d.file
+      ? `<a class="pill pill--doc" href="${d.file}" target="_blank" rel="noopener">${d.name}</a>`
+      : `<a class="pill pill--doc is-soon" href="#">${d.name}</a>`).join('');
+  };
+  docs.addEventListener('click', (e) => {
+    if (!e.target.closest('.is-soon')) return;
+    e.preventDefault();
+    showToast(DATA.ui.soon);
+  });
+  renderDocs();
+  onLang(renderDocs);
+
   /* 경력 상세 팝업 : 왼쪽 프로젝트 목록 → 오른쪽 상세 */
   const dlg = $('careerDlg');
   const tags = (list) => `<ul class="cdlg__tags">${list.map((t) => `<li>${t}</li>`).join('')}</ul>`;
@@ -1103,8 +1130,19 @@ setLang((() => { try { return localStorage.getItem('lang'); } catch { return nul
   const themes = $('cardThemes');
   let theme = 0, card = 0;
 
-  themes.innerHTML = DATA.themes.map((t) => `
-    <button class="theme" type="button" role="tab" style="--theme:${t.color}"><i aria-hidden="true"></i>${t.name}</button>`).join('');
+  // 테마 버튼 (언어가 바뀌면 이름만 다시 그림)
+  const renderThemes = () => {
+    themes.innerHTML = DATA.themes.map((t) => `
+      <button class="theme" type="button" role="tab" style="--theme:${t.color}"><i aria-hidden="true"></i>${t.name}</button>`).join('');
+    [...themes.children].forEach((b, i) => b.addEventListener('click', () => pickTheme(i)));
+  };
+
+  // 폰 오른쪽 위 테마 이름 + 아래 캡션
+  const renderLabels = () => {
+    const t = DATA.themes[theme];
+    $('cardTheme').textContent = t.name;
+    $('cardCaption').textContent = t.caption || t.name;   // 아래 캡션은 name 과 따로 지정 가능
+  };
 
   const total = () => DATA.themes[theme].count;
 
@@ -1121,9 +1159,8 @@ setLang((() => { try { return localStorage.getItem('lang'); } catch { return nul
     theme = i;
     const t = DATA.themes[i];
     markActive(themes.children, i);
-    $('cardTheme').textContent = t.name;
     $('cardTheme').style.setProperty('--theme', t.color);
-    $('cardCaption').textContent = t.caption || t.name;   // 아래 캡션은 name 과 따로 지정 가능
+    renderLabels();
     track.innerHTML = Array.from({ length: t.count }, (_, j) => `
       <div class="card" style="--bg:${t.cards || j % 2 ? '#fff' : t.color}">
         ${t.cards ? media({ img: t.cards[j] }, `Card ${pad(j)}`) : `Card<small>${pad(j)}</small>`}
@@ -1132,11 +1169,17 @@ setLang((() => { try { return localStorage.getItem('lang'); } catch { return nul
     show(0);
   };
 
-  [...themes.children].forEach((b, i) => b.addEventListener('click', () => pickTheme(i)));
   $('cardPrev').addEventListener('click', () => show(card - 1));
   $('cardNext').addEventListener('click', () => show(card + 1));
   onSwipe($('cardSlider'), (d) => show(card + d));
+  renderThemes();
   pickTheme(0);
+  // 언어가 바뀌면 이름 · 캡션만 바꿈 (보던 테마 · 카드 위치는 그대로)
+  onLang(() => {
+    renderThemes();
+    markActive(themes.children, theme);
+    renderLabels();
+  });
 })();
 
 
